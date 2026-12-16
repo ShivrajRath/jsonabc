@@ -26,13 +26,17 @@ Sorts JSON object alphabetically. It supports nested objects, arrays and collect
 1.  Used directly in Node:
     ```js
     var myJsonAbc = require("jsonabc");
-    var sorted = myJsonAbc.sortObj({ c: 0, b: 1, a: 0 });
+    var input = { c: 0, b: 1, a: 0 };
+    var sortedObj = myJsonAbc.sortObj(input);
+    var sortedJson = myJsonAbc.sort(JSON.stringify(input));
     ```
-2.  Built by Browserify, for directly inclusion in the browser:
+    `sortObj` takes a JavaScript object and returns a sorted object. `sort` takes JSON text and returns JSON text.
+
+2.  Built by Browserify, for use directly in the browser:
     ```html
     <script src="dist/jsonabc.js"></script>
     <script>
-      var output = jsonabc.sort(inputStr, noarray);
+      var output = jsonabc.sort('{"c":0,"b":1,"a":0}');
     </script>
     ```
 

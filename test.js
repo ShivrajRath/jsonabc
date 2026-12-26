@@ -176,6 +176,17 @@ describe('Sorting', function () {
   });
 });
 
+describe('Numeric arrays', function () {
+  it('should sort numbers by value, not by their text', function () {
+    expect(jsonabc.sortObj([10, 9, 1, 2, -5, 100])).to.deep.equal([
+      -5, 1, 2, 9, 10, 100
+    ]);
+    expect(jsonabc.sort('{"a":[10,9,1,2]}', false, 0)).to.equal(
+      '{"a":[1,2,9,10]}'
+    );
+  });
+});
+
 describe('Valid JSON fidelity', function () {
   it('should preserve delimiter-like JSON key/value text', function () {
     const input = '{"key, }":"value, ]"}';

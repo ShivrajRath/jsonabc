@@ -33,6 +33,10 @@ function sortObj (un, noarray, arbComments) {
 
     if (!noarray) {
       or = or.sort(function (a, b) {
+        // Numbers compare by value; comparing their JSON text would put 10 before 9
+        if (typeof a === 'number' && typeof b === 'number') {
+          return a < b ? -1 : (a > b ? 1 : 0);
+        }
         a = JSON.stringify(a);
         b = JSON.stringify(b);
         return a < b ? -1 : (a > b ? 1 : 0);

@@ -1,4 +1,5 @@
 const expect = require('chai').expect;
+const { spawnSync } = require('child_process');
 
 const jsonabc = require('./index');
 
@@ -218,6 +219,36 @@ describe('Valid JSON fidelity', function () {
       expect(function () { jsonabc.sort({}); }).to.throw(TypeError);
     } finally {
       console.error = originalError;
+    }
+  });
+});
+
+describe('Command line', function () {
+  function run (input) {
+    return spawnSync(process.execPath, [require('./package.json').bin.jsonabc], {
+      cwd: __dirname,
+      input,
+      encoding: 'utf8'
+    });
+  }
+
+  it('sorts JSON from stdin and prints it with a final newline', function () {
+    const result = run('{"z":[10,2],\n"a":"café"}');
+    expect(result.status).to.equal(0);
+    expect(result.stderr).to.equal('');
+    expect(result.stdout).to.equal(JSON.stringify({ a: 'café', z: [2, 10] }, null, 4) + '\n');
+  });
+
+  it('accepts a top-level null', function () {
+    expect(run('null').stdout).to.equal('null\n');
+  });
+
+  it('reports invalid or empty input on stderr and exits unsuccessfully', function () {
+    for (const input of ['{', '']) {
+      const result = run(input);
+      expect(result.status).to.equal(1);
+      expect(result.stdout).to.equal('');
+      expect(result.stderr).to.include('jsonabc:');
     }
   });
 });

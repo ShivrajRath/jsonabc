@@ -40,6 +40,13 @@ Sorts JSON object alphabetically. It supports nested objects, arrays and collect
     </script>
     ```
 
+3.  On the command line:
+    ```sh
+    npx jsonabc < input.json > sorted.json
+    ```
+    The command reads one JSON value from stdin and writes the sorted, formatted JSON to stdout.
+    Empty input or a parse error produces a message on stderr and a nonzero exit status.
+
 ### Example
 
 It converts this
